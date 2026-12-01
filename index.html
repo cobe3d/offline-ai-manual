@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>離線 AI 操作手冊(圖解版)</title>
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--ink:#22282b;--mute:#5c676c;--line:#dcdfdc;--acc:#0f5f5c;--acc2:#e4efed;--warn:#8a3b12;--warn2:#fbeee4;--code:#f0f1ee}
+@media (prefers-color-scheme:dark){:root{--bg:#15191a;--card:#1c2223;--ink:#e6e9e7;--mute:#9daaa9;--line:#343c3d;--acc:#79c9c1;--acc2:#1d3432;--warn:#f0ae84;--warn2:#36251b;--code:#252c2d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft JhengHei UI","Microsoft JhengHei","Noto Sans TC",sans-serif}
+main{max-width:900px;margin:0 auto;padding:40px 22px 80px}
+h1{font-size:2rem;line-height:1.3;margin:0 0 6px}
+h2{font-size:1.4rem;margin:52px 0 12px;padding-top:16px;border-top:2px solid var(--acc)}
+h3{font-size:1.08rem;margin:28px 0 6px;color:var(--acc)}
+p{margin:8px 0}.sub{color:var(--mute)}
+a{color:var(--acc)}
+.box{background:var(--acc2);border-radius:8px;padding:16px 20px;margin:18px 0}
+.warn{background:var(--warn2);border-radius:8px;padding:16px 20px;margin:18px 0}
+.warn strong:first-child{color:var(--warn)}
+.scroll{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;min-width:640px;background:var(--card);font-size:.93rem}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--acc2);white-space:nowrap}
+tr.pick td{background:var(--acc2)}
+pre{background:var(--code);border-radius:6px;padding:12px 14px;overflow-x:auto;font:.88rem/1.6 Consolas,"Microsoft JhengHei",monospace;margin:10px 0}
+code{background:var(--code);border-radius:4px;padding:1px 5px;font-family:Consolas,monospace;font-size:.9em}
+pre code{padding:0;background:none}
+li{margin:5px 0}ul,ol{padding-left:1.5em}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:20px 0;font-size:.95rem}
+.tag{color:var(--mute);font-size:.86em}
+@media print{body{font-size:11pt}main{max-width:none;padding:0}table{min-width:0}h2,h3{break-after:avoid}tr,pre,.warn,.box{break-inside:avoid}}
+
+/* 示意圖:固定淺色,像螢幕截圖 */
+.fig{margin:18px 0 22px}
+.fig figcaption{color:var(--mute);font-size:.86em;margin-top:8px}
+figure{margin:0}
+.win{background:#fff;color:#222b2e;border:1px solid #bcc4c4;border-radius:10px;overflow:hidden;font-size:14px;line-height:1.55}
+.bar{background:#e9eceb;border-bottom:1px solid #cfd5d4;padding:7px 12px;display:flex;gap:10px;align-items:center;font-size:12.5px;color:#5a6669}
+.url{background:#fff;border:1px solid #d3d9d8;border-radius:12px;padding:1px 12px;flex:1;max-width:340px}
+.app{display:grid;grid-template-columns:172px 1fr;min-height:250px}
+.side{background:#f4f6f5;border-right:1px solid #dde2e1;padding:12px 10px}
+.side div{padding:5px 8px;border-radius:6px}
+.side .on{background:#dfeae8;font-weight:700}
+.side .lbl{color:#7b8688;font-size:12px;padding-top:10px}
+.chat{padding:14px 18px;display:flex;flex-direction:column;gap:11px;min-width:0}
+.top{display:flex;justify-content:space-between;gap:8px;font-weight:700;flex-wrap:wrap}
+.u{align-self:flex-end;background:#e7efee;border-radius:12px;padding:8px 13px;max-width:82%}
+.a{align-self:flex-start;max-width:96%}
+.in{margin-top:auto;border:1px solid #bfc8c7;border-radius:14px;padding:9px 12px}
+.in .row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.ph{color:#7b8688}
+.btn{display:inline-block;background:#0f5f5c;color:#fff;border-radius:8px;padding:3px 12px;font-weight:700}
+.ico{display:inline-block;border:1px solid #bfc8c7;border-radius:50%;width:26px;height:26px;line-height:23px;text-align:center;font-weight:700}
+.chip{display:inline-block;background:#eef2f1;border:1px solid #c9d2d1;border-radius:8px;padding:2px 10px;margin:2px 4px 2px 0}
+.menu{border:1px solid #c3cbca;border-radius:10px;padding:6px;width:210px;background:#fff}
+.menu div{padding:4px 9px;border-radius:6px}.menu .on{background:#dfeae8;font-weight:700}
+.n{display:inline-block;background:#c4420f;color:#fff;border-radius:50%;min-width:21px;height:21px;line-height:21px;text-align:center;font-size:12.5px;font-weight:700;margin:0 4px}
+.win table{min-width:0;background:#fff;color:#222b2e;font-size:13px;margin:6px 0}
+.win th,.win td{border-color:#cfd5d4;padding:4px 8px}
+.win th{background:#eef2f1}
+.win tr:hover td{background:none}
+.tgl{display:inline-block;background:#0f5f5c;border-radius:10px;color:#fff;font-size:12px;padding:0 9px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:.92rem;line-height:1.55}
+.flow b{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>div{border-radius:8px;padding:12px 16px}
+.ok{background:var(--acc2)}.no{background:var(--warn2)}
+ol.steps{padding-left:0;list-style:none}
+ol.steps li{margin:7px 0}
+.login{max-width:300px;margin:22px auto;text-align:center}
+.login p{border:1px solid #c9d2d1;border-radius:8px;padding:5px 12px;text-align:left;color:#7b8688}
+@media (max-width:640px){.app{grid-template-columns:1fr}.side{display:none}.flow,.two{grid-template-columns:1fr}}
+@media print{.win,.flow div{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body><main>
+<h1>離線 AI 操作手冊(圖解版)</h1>
+<p class="sub">使用 Open WebUI 介面 ・ 整理日期 2026-12-01</p>
+<div class="box"><p><strong>圖片說明:</strong>目前尚未安裝,以下是<strong>示意圖</strong>,不是實際截圖。按鈕名稱依官方文件與繁體中文翻譯整理,實際位置可能略有不同;少數選項沒有中文翻譯,會顯示英文。範例資料全部虛構。</p></div>
+
+<nav><a href="#m1">1 開啟</a><a href="#m2">2 認識畫面</a><a href="#m3">3 對話提問</a><a href="#m4">4 上傳檔案</a><a href="#m5">5 核對出處</a><a href="#m6">6 修改文件</a><a href="#m7">7 客戶文件庫</a><a href="#m8">8 常用提示詞</a><a href="#m9">9 收尾</a><a href="#m10">10 問題排除</a></nav>
+
+<h2>最常用的流程</h2>
+<div class="flow">
+<div><b>① 新增對話</b>一件工作開一個</div>
+<div><b>② 上傳檔案</b>按 + 或拖進去</div>
+<div><b>③ 提問</b>說清楚要什麼</div>
+<div><b>④ 核對</b>對照原檔的數字</div>
+<div><b>⑤ 貼回 Word/Excel</b>另存新檔</div>
+</div>
+
+<h2 id="m1">1 開啟</h2>
+<ol class="steps">
+<li><span class="n">1</span>用瀏覽器開啟安裝時設定的網址(例如 <code>localhost:8080</code>),可做成桌面捷徑。</li>
+<li><span class="n">2</span>輸入帳號與密碼,按「登入」。這是本機帳號,不是 ChatGPT 或 Google 帳號。</li>
+</ol>
+<div class="fig"><figure><div class="win"><div class="bar"><span class="n">1</span><span class="url">localhost:8080</span></div>
+<div class="login"><strong>登入</strong><p>輸入您的電子郵件</p><p>輸入您的密碼</p><span class="n">2</span><span class="btn">登入</span></div></div>
+<figcaption>示意圖:登入畫面。開頭是 localhost 代表在自己的電腦上執行。</figcaption></figure></div>
+
+<h2 id="m2">2 認識畫面</h2>
+<div class="fig"><figure><div class="win"><div class="bar"><span class="url">localhost:8080</span></div><div class="app">
+<div class="side"><div class="on"><span class="n">1</span>新增對話</div><div><span class="n">2</span>搜尋</div><div><span class="n">3</span>工作區</div><div class="lbl">對話</div><div>RFQ-TEST-001 摘要</div><div>延期通知草稿</div></div>
+<div class="chat"><div class="top"><span><span class="n">4</span>qwen3.5:4b ▾</span><span><span class="n">5</span>控制選項</span></div>
+<div style="text-align:center;margin:26px 0;font-size:19px">今天我能為您做些什麼?</div>
+<div class="in"><span class="ph">在這裡輸入問題</span><div class="row"><span><span class="n">6</span><span class="ico">+</span></span><span><span class="n">7</span><span class="btn">傳送</span></span></div></div></div></div></div>
+<figcaption>示意圖:主畫面</figcaption></figure></div>
+<div class="scroll"><table>
+<tr><th>編號</th><th>名稱</th><th>用途</th></tr>
+<tr><td>1</td><td>新增對話</td><td>換一件工作就開新對話,避免前後資料混在一起</td></tr>
+<tr><td>2</td><td>搜尋</td><td>找以前的對話,快捷鍵 Ctrl+K</td></tr>
+<tr><td>3</td><td>工作區</td><td>管理客戶文件庫(知識庫)與提示詞</td></tr>
+<tr><td>4</td><td>模型選單</td><td>選 AI 模型;<strong>名稱不要選帶 cloud 的</strong></td></tr>
+<tr><td>5</td><td>控制選項</td><td>系統提示詞等進階設定,平常不用動</td></tr>
+<tr><td>6</td><td>+(更多)</td><td>上傳檔案、附加知識庫</td></tr>
+<tr><td>7</td><td>傳送訊息</td><td>送出問題,也可按 Enter</td></tr>
+</table></div>
+
+<h2 id="m3">3 對話與提問</h2>
+<ol class="steps">
+<li><span class="n">1</span>按「新增對話」,確認模型。</li>
+<li><span class="n">2</span>輸入問題,按 Enter 送出;要換行按 Shift+Enter。</li>
+<li><span class="n">3</span>不滿意就接著說要怎麼改,或按「重新產生回應」。跑太久可按「停止」。</li>
+</ol>
+<div class="fig"><figure><div class="win"><div class="app">
+<div class="side"><div class="on"><span class="n">1</span>新增對話</div><div>搜尋</div><div>工作區</div></div>
+<div class="chat"><div class="u"><span class="n">2</span>寫一封交期延後通知,三句話,語氣正式。原交期 1/15,改為 1/22。</div>
+<div class="a">您好,關於原訂 1/15 交貨之訂單,因故需調整交期。<br>更新後的交貨日為 1/22。<br>造成不便,敬請見諒。<br><span class="chip">複製</span><span class="chip">編輯</span><span class="chip"><span class="n">3</span>重新產生回應</span></div>
+<div class="u"><span class="n">3</span>再加一句:若有疑問請與我聯絡。</div>
+<div class="in"><span class="ph">在這裡輸入問題</span></div></div></div></div>
+<figcaption>示意圖:連續對話</figcaption></figure></div>
+<div class="two">
+<div class="ok"><strong>這樣問比較準</strong><br>「列出這份詢價單的料號、數量、交期,做成表格。文件沒寫的填『未記載』。」</div>
+<div class="no"><strong>這樣問容易錯</strong><br>「幫我看一下這份有沒有問題,順便算總價。」</div>
+</div>
+
+<h2 id="m4">4 上傳檔案並提問</h2>
+<ol class="steps">
+<li><span class="n">1</span>按輸入框的 <strong>+</strong>,選「上傳檔案」;或直接把檔案<strong>拖進</strong>對話畫面。</li>
+<li><span class="n">2</span>等檔案處理完成,再輸入問題。</li>
+<li><span class="n">3</span>文件較長時,點一下附加的檔案,確認 <strong>Full text</strong>(讀全文)已開啟。</li>
+<li><span class="n">4</span>送出問題。</li>
+</ol>
+<div class="fig"><figure><div class="win"><div class="app">
+<div class="side"><div class="on">新增對話</div><div>搜尋</div><div>工作區</div></div>
+<div class="chat"><div class="menu"><div class="on"><span class="n">1</span>上傳檔案</div><div>相機</div><div>Attachments ›</div></div>
+<div class="in"><span class="chip"><span class="n">2</span>RFQ-TEST-001.pdf ✓</span> <span class="chip"><span class="n">3</span>Full text <span class="tgl">開</span></span><br>列出所有品項、數量與表面處理,做成表格。<div class="row"><span class="ico">+</span><span><span class="n">4</span><span class="btn">傳送</span></span></div></div></div></div></div>
+<figcaption>示意圖:上傳一份檔案。Full text 開關在點開檔案後的畫面,這裡為方便說明畫在旁邊。</figcaption></figure></div>
+<div class="scroll"><table>
+<tr><th>檔案類型</th><th>適合度</th><th>注意</th></tr>
+<tr><td>Word、文字型 PDF</td><td>好</td><td>可以用滑鼠選取文字的 PDF 就是文字型</td></tr>
+<tr><td>Excel</td><td>普通</td><td>合併儲存格、多個工作表容易讀錯;先留下需要的範圍</td></tr>
+<tr><td>掃描檔、照片</td><td>差</td><td>需另外設定文字辨識(OCR)</td></tr>
+</table></div>
+<div class="warn"><p><strong>檔案太長時要分段。</strong>筆電版設定的可讀長度有限,超過時 AI 可能只看到一部分。問完請加一句:「你讀到的最後一個項次是什麼?」再和原檔比對。</p></div>
+
+<h2 id="m5">5 核對出處</h2>
+<ol class="steps">
+<li><span class="n">1</span>看回答下方的「來源」,點一下開啟原文。</li>
+<li><span class="n">2</span>對照原文畫記的段落,確認料號、數量、日期。</li>
+</ol>
+<div class="fig"><figure><div class="win"><div class="app" style="grid-template-columns:1.25fr 1fr">
+<div class="chat"><div class="u">哪一項要附材質證明?</div><div class="a">第 2 項 AB-1032-A 需附材質證明。<br><span class="chip"><span class="n">1</span>1 個來源</span></div></div>
+<div class="side" style="display:block"><strong>RFQ-TEST-001.pdf</strong><br>付款:月結 60 天;幣別:USD<br><span class="n">2</span><span style="background:#ffe9a8">備註:第 2 項需附材質證明</span></div></div></div>
+<figcaption>示意圖:左邊是回答,右邊是原文</figcaption></figure></div>
+<p>沒有來源,或原文找不到的內容,<strong>一律當作不可信</strong>。</p>
+
+<h2 id="m6">6 修改文件</h2>
+<p><strong>重點:AI 不會直接改你的 Word/Excel 檔。</strong>它給你修改後的內容,由你貼回去。這樣原始檔不會被改壞。</p>
+<h3>修改 Word、Email 文字</h3>
+<ol class="steps">
+<li><span class="n">1</span>上傳檔案或貼上文字,要求「先列對照表,再給完整版」。</li>
+<li><span class="n">2</span>檢查每一項修改,不要的就說「第 2 項維持原文」。</li>
+<li><span class="n">3</span>按「複製」,貼回 Word。</li>
+<li><span class="n">4</span>用<strong>另存新檔</strong>,例如檔名加 <code>_v2</code>。</li>
+</ol>
+<div class="fig"><figure><div class="win"><div class="app">
+<div class="side"><div class="on">新增對話</div><div>搜尋</div><div>工作區</div></div>
+<div class="chat"><div class="u"><span class="n">1</span>把這段改得更正式。先列「原文→修改後→原因」,再給完整版。不可更動任何數字。</div>
+<div class="a"><span class="n">2</span><table><tr><th>原文</th><th>修改後</th><th>原因</th></tr><tr><td>我們會在 1/15 前交貨</td><td>本公司將於 1/15 前交貨</td><td>語氣正式</td></tr><tr><td>錢月結 60 天</td><td>付款條件:月結 60 天</td><td>商業用語</td></tr></table>完整版:本公司將於 1/15 前交貨。付款條件:月結 60 天。<br><span class="chip"><span class="n">3</span>複製</span></div></div></div></div>
+<figcaption>示意圖:先看對照表,再複製完整版</figcaption></figure></div>
+<h3>整理成 Excel</h3>
+<ol class="steps">
+<li><span class="n">1</span>請 AI 把品項做成表格,<strong>不要請它算金額</strong>。</li>
+<li><span class="n">2</span>用滑鼠選取表格 → Ctrl+C → 到 Excel 按 Ctrl+V。</li>
+<li><span class="n">3</span>填入單價,小計用 Excel 公式計算。</li>
+</ol>
+<div class="fig"><figure><div class="win"><div class="bar">Excel:報價單_RFQ-TEST-001_v1.xlsx</div><div style="padding:10px 14px;overflow-x:auto"><table><tr><th></th><th>A 料號</th><th>B 數量</th><th>C 單價</th><th>D 小計</th></tr><tr><td>2</td><td>AB-1023-A</td><td>500</td><td><span class="n">3</span>(你填)</td><td>=B2*C2</td></tr><tr><td>3</td><td>AB-1032-A</td><td>300</td><td>(你填)</td><td>=B3*C3</td></tr><tr><td>4</td><td>M4x12 SUS304</td><td>10000</td><td>(你填)</td><td>=B4*C4</td></tr></table></div></div>
+<figcaption>示意圖:AI 整理料號與數量,金額由公式計算。注意數量若帶逗號或單位,Excel 可能當成文字。</figcaption></figure></div>
+
+<h2 id="m7">7 客戶文件庫(知識庫)</h2>
+<p>常用的文件放進知識庫,就不用每次上傳。</p>
+<ol class="steps">
+<li><span class="n">1</span>「工作區」→「知識庫」→「建立」,<strong>一個客戶一個</strong>。</li>
+<li><span class="n">2</span>上傳檔案,等處理完成。</li>
+<li><span class="n">3</span>回到對話,在輸入框打 <code>#</code>,選擇該客戶的知識庫,再提問。</li>
+</ol>
+<div class="fig"><figure><div class="win"><div class="app">
+<div class="side"><div>新增對話</div><div>搜尋</div><div class="on"><span class="n">1</span>工作區</div></div>
+<div class="chat"><div class="top"><span>知識庫</span><span class="btn">建立</span></div>
+<div><span class="chip"><span class="n">2</span>測試科技 ・ 12 個檔案</span><span class="chip">範例工業 ・ 8 個檔案</span></div>
+<div class="menu"><div class="on"><span class="n">3</span>#測試科技</div><div>#範例工業</div></div>
+<div class="in">#測試科技 付款條件是什麼?請附檔名與出處。</div></div></div></div>
+<figcaption>示意圖:上半是「工作區」的知識庫清單,下半是回到對話後用 # 選取;為方便說明合併在同一張圖。</figcaption></figure></div>
+<div class="warn"><p><strong>每次都要用 # 指定客戶。</strong>沒指定時,部分設定下 AI 可能搜尋你有權限的所有知識庫,容易把不同客戶的資料混在一起。</p>
+<p>知識庫通常只抓「相關片段」,不要用來問「全部報價中哪張最低」這類要看完所有文件的問題。</p></div>
+
+<h2 id="m8">8 常用提示詞</h2>
+<p>到「工作區 → 提示詞 → 建立」存起來,之後在輸入框打 <code>/</code> 就能選用。</p>
+<div class="scroll"><table>
+<tr><th>命令(自訂)</th><th>內容</th></tr>
+<tr><td><code>/summary</code></td><td>整理這份詢價單:客戶、日期、品項表(料號/數量/規格)、交期、付款條件、幣別、有效期、備註。照原文抄寫並附出處,沒寫的填「未記載」。</td></tr>
+<tr><td><code>/compare</code></td><td>逐項比對詢價單與報價單,列出漏項、料號不同、數量不同、條件不同。一致的也要列出。</td></tr>
+<tr><td><code>/polish</code></td><td>改成正式的台灣商業用語。先列原文→修改後→原因,再給完整版。不可更動數字、料號、日期、幣別。</td></tr>
+<tr><td><code>/reply</code></td><td>依以上內容寫一封英文回覆信,並附中文對照。不可加入文件沒有的承諾。</td></tr>
+<tr><td><code>/questions</code></td><td>列出這份詢價單不清楚、需要向客戶確認的問題。</td></tr>
+</table></div>
+
+<h2 id="m9">9 收尾</h2>
+<div class="scroll"><table>
+<tr><th>要做什麼</th><th>怎麼做</th></tr>
+<tr><td>保存對話</td><td>對話選單可下載為純文字 (.txt) 或 PDF,存到 <code>C:\LocalAI\輸出</code></td></tr>
+<tr><td>刪除對話</td><td>對話旁的 ⋯ 選單 → 刪除</td></tr>
+<tr><td>刪除上傳的檔案</td><td>設定 → Data Controls(資料控制)→ Manage Files(管理檔案)</td></tr>
+<tr><td>離座</td><td>Windows 鍵 + L 鎖定電腦</td></tr>
+</table></div>
+<div class="warn"><p><strong>刪除對話不會刪除檔案。</strong>機密檔用完,要另外到管理檔案刪除。</p></div>
+
+<h2 id="m10">10 問題排除</h2>
+<div class="scroll"><table>
+<tr><th>狀況</th><th>先試這個</th></tr>
+<tr><td>網頁打不開</td><td>確認 Open WebUI 與 Ollama 已啟動,重開一次</td></tr>
+<tr><td>很慢、沒反應</td><td>關閉其他程式;縮短文件;改問單一問題</td></tr>
+<tr><td>說找不到文件內容</td><td>等檔案處理完;開啟 Full text;確認不是掃描檔</td></tr>
+<tr><td>只讀到前面或部分</td><td>分段上傳;提高模型可讀長度</td></tr>
+<tr><td>答案混到別的文件</td><td>開新對話,用 # 指定客戶</td></tr>
+<tr><td>出現簡體字</td><td>回覆「請改成台灣繁體中文與台灣用語」</td></tr>
+<tr><td>自己編內容</td><td>加上「文件沒寫就回答未記載」,並以原檔為準</td></tr>
+</table></div>
+
+<div class="two">
+<div class="ok"><strong>三要</strong><ol><li>一件工作開一個新對話</li><li>送出前核對料號、數量、日期、條件</li><li>另存新檔,保留原檔</li></ol></div>
+<div class="no"><strong>三不要</strong><ol><li>不要讓 AI 算金額</li><li>不要選帶 cloud 的模型或開網路搜尋</li><li>不要把機密檔放在 OneDrive 裡</li></ol></div>
+</div>
+
+<h2>來源</h2>
+<p><a href="https://docs.openwebui.com/features/workspace/knowledge">知識庫與文件對話</a>、<a href="https://docs.openwebui.com/features/chat-conversations/data-controls/files">檔案管理</a>、<a href="https://docs.openwebui.com/features/chat-conversations/rag">文件檢索與出處</a>、<a href="https://docs.openwebui.com/features/workspace/prompts">提示詞</a>、<a href="https://docs.openwebui.com/features/chat-conversations/chat-features/history-search">搜尋與匯出</a>、<a href="https://github.com/open-webui/open-webui">Open WebUI 繁中翻譯</a></p>
+</main></body></html>
